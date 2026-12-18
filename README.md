@@ -72,3 +72,10 @@ The post appears at `/post/slug`, in [Posts](http://localhost:4000/posts) and in
 every tag in alphabetical order. Each section lists all matching posts, newest
 first. New tags appear automatically. Add `listed: false`
 to keep a post public but out of the lists. Keep slugs unique, because the URL omits the date.
+
+## Notes index
+
+When you revise a public note, set `updated: YYYY-MM-DD` in its front matter.
+Older notes fall back to their original `date`. Recently Updated and Stumble
+Upon use `feed: show` notes. Public notes tagged `index` appear in Indexes,
+including those with `feed: hide`.

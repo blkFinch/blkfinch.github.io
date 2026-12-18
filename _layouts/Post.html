@@ -69,6 +69,13 @@
 
             <!--- Notes Feed Layout-->
             {%- if page.feedformat -%}
+            {%- if page.permalink == "/notes" -%}
+            <div class="column is-6-widescreen is-8-desktop is-8-tablet is-12-mobile post-index notes-index">
+                <h5 class="meta-title"><a href="{{ '/' | relative_url }}">← Home</a></h5>
+                <h1 class="jumbo">{{ page.title | escape }}</h1>
+                {%- include Feed.html -%}
+            </div>
+            {%- else -%}
             <div class="column is-6-widescreen  is-8-desktop is-8-tablet is-12-mobile">
                 <h5 class="meta-title"><a href="/">← Home</a></h5>
                     <div class="jumbo">{{page.title}}</div>
@@ -76,20 +83,13 @@
                     {%- include Feed.html -%}
             </div>
             {%- endif -%}
+            {%- endif -%}
 
             <!--- Notes Layout-->
             {%- if page.content-type == "notes" -%}
             <div class="column reading-column">
                     <div class="note-page-section">
-                        <div>
-                            {%- if site.preferences.homepage.enabled -%}
-                            <a onclick="window.history.back();">
-                            {%- else -%}
-                            <a onclick="window.location.assign('/');">
-                            {%- endif -%}
-                                    <h5 class="meta-title">← BACK</h5>
-                            </a>
-                        </div>
+                        <h5 class="meta-title"><a href="{{ '/notes' | relative_url }}">← Notes</a></h5>
                     <!--- List type Note Layout-->
                     {%- if page.format == "list" -%}
                     <style>

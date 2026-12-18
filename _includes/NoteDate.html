@@ -1,0 +1,9 @@
+{%- assign note_date = include.note.updated -%}
+{%- assign note_date_label = "Updated" -%}
+{%- unless note_date -%}
+    {%- comment -%}Jekyll assigns site.time to undated collection documents.{%- endcomment -%}
+    {%- if include.note.date != site.time -%}
+        {%- assign note_date = include.note.date -%}
+        {%- assign note_date_label = "Original note date" -%}
+    {%- endif -%}
+{%- endunless -%}

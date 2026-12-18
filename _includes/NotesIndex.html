@@ -1,0 +1,92 @@
+{%- assign public_notes = site.notes | where_exp: "note", "note.published != false" | sort_natural: "title" -%}
+{%- assign indexes = "" | split: "" -%}
+{%- assign main_indexes = "" | split: "" -%}
+{%- assign stumble_notes = "" | split: "" -%}
+{%- assign recent_keys = "" | split: "" -%}
+{%- for note in public_notes reversed -%}
+    {%- assign is_index = false -%}
+    {%- if note.tags == "index" -%}
+        {%- assign is_index = true -%}
+    {%- endif -%}
+    {%- for tag in note.tags -%}
+        {%- if tag == "index" -%}{%- assign is_index = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if is_index -%}
+        {%- if note.title == "Slipbox Main Index" -%}
+            {%- assign main_indexes = main_indexes | push: note -%}
+        {%- else -%}
+            {%- assign indexes = indexes | push: note -%}
+        {%- endif -%}
+    {%- elsif note.feed == "show" -%}
+        {%- assign stumble_notes = stumble_notes | push: note -%}
+    {%- endif -%}
+    {%- include NoteDate.html note=note -%}
+    {%- if note.feed == "show" and note_date -%}
+        {%- comment -%}Pad the reversed title position so reversing the sorted date keys restores alphabetical order for ties.{%- endcomment -%}
+        {%- assign position = forloop.rindex0 -%}
+        {%- assign tie_breaker = forloop.index0 | prepend: "000000" | slice: -6, 6 -%}
+        {%- assign recent_key = note_date | date: "%Y-%m-%d" | append: "|" | append: tie_breaker | append: "|" | append: position -%}
+        {%- assign recent_keys = recent_keys | push: recent_key -%}
+    {%- endif -%}
+{%- endfor -%}
+
+{%- assign recent_keys = recent_keys | sort | reverse -%}
+{%- assign recent_urls = "" | split: "" -%}
+{%- if recent_keys.size > 0 -%}
+<section>
+    <h2>Recently Updated</h2>
+    <ul class="post-list">
+        {%- for key in recent_keys limit: 5 -%}
+            {%- assign position = key | split: "|" | last | plus: 0 -%}
+            {%- assign note = public_notes[position] -%}
+            {%- assign recent_urls = recent_urls | push: note.url -%}
+            {%- include NoteRow.html note=note preview_group="recent-preview-" -%}
+        {%- endfor -%}
+    </ul>
+</section>
+{%- endif -%}
+
+{%- assign indexes = indexes | reverse -%}
+{%- assign indexes = main_indexes | concat: indexes -%}
+{%- if indexes.size > 0 -%}
+<section>
+    <h2>Indexes</h2>
+    <ul class="post-list">
+        {%- for note in indexes -%}
+            {%- include NoteRow.html note=note preview_group="index-preview-" -%}
+        {%- endfor -%}
+    </ul>
+</section>
+{%- endif -%}
+
+{%- if stumble_notes.size > 0 -%}
+    {%- assign preferred_notes = "" | split: "" -%}
+    {%- assign other_notes = "" | split: "" -%}
+    {%- for note in stumble_notes -%}
+        {%- if recent_urls contains note.url -%}
+            {%- assign other_notes = other_notes | push: note -%}
+        {%- else -%}
+            {%- assign preferred_notes = preferred_notes | push: note -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- assign fallback_notes = preferred_notes | concat: other_notes -%}
+<section>
+    <h2>Stumble Upon</h2>
+    <ul class="post-list" id="stumble-notes">
+        {%- for note in fallback_notes limit: 3 -%}
+            {%- include NoteRow.html note=note preview_group="fallback-preview-" -%}
+        {%- endfor -%}
+    </ul>
+    <template id="stumble-preferred">
+        {%- for note in preferred_notes -%}
+            {%- include NoteRow.html note=note preview_group="preferred-preview-" -%}
+        {%- endfor -%}
+    </template>
+    <template id="stumble-other">
+        {%- for note in other_notes -%}
+            {%- include NoteRow.html note=note preview_group="other-preview-" -%}
+        {%- endfor -%}
+    </template>
+    <script src="{{ '/assets/js/stumble-notes.js' | relative_url }}" defer></script>
+</section>
+{%- endif -%}

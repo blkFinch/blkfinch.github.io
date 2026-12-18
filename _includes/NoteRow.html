@@ -1,0 +1,27 @@
+{%- assign row_note = include.note -%}
+{%- assign row_title = row_note.title | default: row_note.name -%}
+{%- include NoteDate.html note=row_note -%}
+{%- assign preview_text = "" -%}
+{%- if site.preferences.pagepreview.enabled -%}
+    {%- assign preview_text = row_note.content | markdownify | strip_html | remove: "[[" | remove: "]]" | normalize_whitespace | truncate: 200 -%}
+{%- endif -%}
+<li class="post-list__row note-list__row">
+    <span class="post-list__title">
+        <span class="note-preview">
+            {%- assign preview_id = include.preview_group | append: row_note.url | slugify -%}
+            <a href="{{ row_note.url | relative_url | escape }}"{% if preview_text != "" %} aria-describedby="{{ preview_id }}"{% endif %}>{{ row_title | escape }}</a>
+            {%- if preview_text != "" -%}
+            <span class="note-preview__popup" id="{{ preview_id }}" role="tooltip">
+                <strong>{{ row_title | escape }}</strong>
+                <span>{{ preview_text | escape_once }}</span>
+            </span>
+            {%- endif -%}
+        </span>
+    </span>
+    {%- if note_date -%}
+        {%- assign display_date = note_date | date: "%Y-%m-%d" -%}
+        <time class="post-list__date" datetime="{{ display_date }}" aria-label="{{ note_date_label }} {{ display_date }}" title="{{ note_date_label }}">{{ display_date }}</time>
+    {%- else -%}
+        <span class="post-list__date" aria-label="No date available">—</span>
+    {%- endif -%}
+</li>
