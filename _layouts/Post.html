@@ -132,9 +132,9 @@
                     <h2>Recent</h2>
                     {%- include PostList.html posts=listed_posts limit=5 -%}
                     <p class="post-index__more">
-                        <a href="{{ '/archive' | relative_url }}">All posts</a>
+                        <!-- <a href="{{ '/archive' | relative_url }}">All posts</a> -->
                         {%- if visible_tags.size > 0 -%}
-                        · <a href="{{ '/archive' | relative_url }}#tags">Browse tags</a>
+                        <a href="{{ '/archive' | relative_url }}#tags">Browse tags</a>
                         {%- endif -%}
                     </p>
                 </section>
