@@ -90,6 +90,22 @@ li {
   font-size: var(--text-s);
 }
 
+.note-index-group {
+  margin-bottom: 1rem;
+}
+
+.note-index-group h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.note-index-group .post-list {
+  padding-inline-start: 1.5rem;
+}
+
 .note-search {
   margin-top: 1.25rem;
 }

@@ -51,11 +51,17 @@
 {%- if indexes.size > 0 -%}
 <section>
     <h2>Indexes</h2>
-    <ul class="post-list">
-        {%- for note in indexes -%}
-            {%- include NoteRow.html note=note preview_group="index-preview-" -%}
-        {%- endfor -%}
-    </ul>
+    {%- assign letter_groups = indexes | group_by_exp: "note", "note.title | default: note.name | slice: 0, 1 | upcase" | sort: "name" -%}
+    {%- for group in letter_groups -%}
+    <div class="note-index-group">
+        <h3>{{ group.name | escape }}</h3>
+        <ul class="post-list">
+            {%- for note in group.items -%}
+                {%- include NoteRow.html note=note preview_group="index-preview-" -%}
+            {%- endfor -%}
+        </ul>
+    </div>
+    {%- endfor -%}
 </section>
 {%- endif -%}
 
