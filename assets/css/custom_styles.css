@@ -45,7 +45,7 @@ max-width: 800px
 }
 
 li {
-  color: lightgrey;
+  color: var(--color-text-main);
 }
 /* Post lists */
 
@@ -100,4 +100,22 @@ li {
 .post-tags {
   font-size: var(--text-s);
   margin-bottom: var(--padding-normal);
+}
+
+/* Site title */
+
+.site-title {
+  font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-bg-main);
+  -webkit-text-stroke: 2px var(--color-title-outline);
+  paint-order: stroke fill;
+}
+
+a:hover .site-title,
+a:focus-visible .site-title {
+  color: var(--color-title-outline);
 }

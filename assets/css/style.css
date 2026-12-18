@@ -6,54 +6,36 @@ layout: Stylesheet
 
 html,
 html[data-theme="light"] {
-    --color-bg-main: #FFFFFF;
-    --color-bg-sub: #FAFAFC;
-    --color-text-main: #282832;
-    --color-text-sub: #5D5D67;
-    --color-text-link: #2380ED;
-    --color-border-dark: #363636;
-    --color-border: #BABCBD;
-    --color-border-light: #E5E5E5;
+    --color-bg-main: #DFDFDF;
+    --color-bg-sub: #E9E9E9;
+    --color-text-main: #494949;
+    --color-text-sub: #494949;
+    --color-text-link: #054CF1;
+    --color-border-dark: #494949;
+    --color-border: #A0A0A0;
+    --color-border-light: #C4C4C4;
+    --color-accent: #054CF1;
+    --color-highlight: #D53A9D;
+    --color-title-outline: #054CF1;
 }
 
 html[data-theme="dark"] {
-    --color-bg-main: #222020;
-    --color-bg-sub: #18181C;
-    --color-text-main: #FAFAFC;
-    --color-text-sub: #FFFEFF;
-    --color-text-link: #45B08C;
-    --color-border-dark: #E6E6E6;
-    --color-border: #696969;
-    --color-border-light: #353535;
+    --color-bg-main: #494949;
+    --color-bg-sub: #404040;
+    --color-text-main: #DFDFDF;
+    --color-text-sub: #DFDFDF;
+    --color-text-link: #ECA6D3;
+    --color-border-dark: #DFDFDF;
+    --color-border: #8A8A8A;
+    --color-border-light: #5E5E5E;
+    --color-accent: #ECA6D3;
+    --color-highlight: #D53A9D;
+    --color-title-outline: #A4BCF3;
 }
 
-@media (prefers-color-scheme: dark) {
-
-    html,
-    html[data-theme="dark"] {
-        --color-bg-main: #222020;
-        --color-bg-sub: #18181C;
-        --color-text-main: #FAFAFC;
-        --color-text-sub: #FFFEFF;
-        --color-text-link: #65ffcc;
-        --color-border-dark: #E6E6E6;
-        --color-border: #696969;
-        --color-border-light: #353535;
-        --color-accent: #7c7cff;
-        --color-highlight: #f08e8e;
-    }
-
-    html[data-theme="light"] {
-        --color-bg-main: #FFFFFF;
-        --color-bg-sub: #FAFAFC;
-        --color-text-main: #282832;
-        --color-text-sub: #5D5D67;
-        --color-text-link: #2380ED;
-        --color-border-dark: #363636;
-        --color-border: #BABCBD;
-        --color-accent: #2EA1D9;
-        --color-highlight: #f08e8e;
-    }
+::selection {
+    background: #054CF1;
+    color: #FFFFFF;
 }
 
 :root {
@@ -145,7 +127,17 @@ h4,
 h5,
 h6 {
     margin: 0;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.jumbo,
+h1,
+h2 {
+    font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
 }
 
 p a,
