@@ -40,8 +40,10 @@ html[data-theme="dark"] {
 
 :root {
     --text-xs: clamp(0.70rem, calc(0.79rem + -0.06vw), 0.78rem);
-    --text-s: clamp(0.94rem, calc(0.94rem + 0.00vw), 0.94rem);
-    --text-m: clamp(1.13rem, calc(1.11rem + 0.09vw), 1.25rem);
+    --text-s: 0.875rem;
+    --text-m: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);
+    --text-intro: clamp(1.125rem, 1rem + 0.6vw, 1.625rem);
+    --reading-width: 41rem;
     --text-l: clamp(1.35rem, calc(1.30rem + 0.23vw), 1.67rem);
     --text-xl: clamp(1.62rem, calc(1.53rem + 0.43vw), 2.22rem);
     --text-xxl: clamp(1.94rem, calc(1.80rem + 0.73vw), 2.96rem);
@@ -109,14 +111,14 @@ h6 {
 
 p {
     font-size: var(--text-m);
-    line-height: var(--text-leading-normal);
-    font-weight: var(--text-normal);
+    line-height: 1.6;
+    font-weight: var(--text-weight-normal);
     margin: 0 0 1em 0;
 }
 
 code {
     font-size: var(--text-m);
-    font-weight: var(--text-leading-normal);
+    font-weight: var(--text-weight-normal);
     padding: 0.25em 0.5em 0.25em;
 }
 
@@ -128,6 +130,7 @@ h5,
 h6 {
     margin: 0;
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    text-wrap: balance;
 }
 
 .jumbo,
@@ -136,6 +139,7 @@ h2 {
     font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
     font-weight: 800;
     line-height: 0.95;
+    text-wrap: balance;
     text-transform: uppercase;
     overflow-wrap: break-word;
 }
@@ -179,6 +183,31 @@ body {
     padding-top: var(--padding-broad);
 }
 
+.column.reading-column {
+    width: 100%;
+    max-width: var(--reading-width);
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.reading-column .content {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.content figcaption,
+.content .image-caption {
+    font-size: var(--text-s);
+    line-height: 1.5;
+    color: var(--color-text-sub);
+    color: color-mix(in srgb, var(--color-text-sub) 85%, var(--color-bg-main));
+    margin-bottom: 1.5rem;
+}
+
+.content p:has(> img:only-child):has(+ .image-caption) {
+    margin-bottom: 0.25rem;
+}
+
 
 header {
     display: flex;
@@ -193,11 +222,6 @@ main {
 
 .buttons.for-back-home:not(:last-child) {
     margin-left: 0;
-}
-
-.navbar-item.navbar-dark-mode__mobile {
-    flex-grow: 1;
-    justify-content: flex-end;
 }
 
 @media screen and (min-width: 768px) {
@@ -1547,8 +1571,15 @@ a[href^="http"] {
 }
 
 .home-sub-text {
-    padding-top: 2rem;
+    padding-top: 1.25rem;
     color: var(--color-text-sub);
+}
+
+.home-sub-text h3 {
+    font-size: var(--text-intro);
+    line-height: 1.45;
+    text-wrap: pretty;
+    padding-block: 0.8rem;
 }
 
 /*Home page links and decors*/
@@ -1595,12 +1626,18 @@ a[href^="http"] {
     padding: 5% 10%;
 }
 
-@media screen and (max-width:320px)
-{
+@media screen and (max-width: 768px) {
+    .section > .columns {
+        margin-inline: 0;
+    }
+
     .home-intro {
         padding: 0;
     }
+}
 
+@media screen and (max-width:320px)
+{
     .home-image {
         padding-top: 2rem;
     }

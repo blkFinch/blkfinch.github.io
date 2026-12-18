@@ -95,20 +95,50 @@ li {
 
 .tag-list li {
   color: var(--color-text-main);
+  padding-bottom: 0;
 }
 
-.post-tags {
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
   font-size: var(--text-s);
-  margin-bottom: var(--padding-normal);
+  margin-bottom: 1.5rem;
+}
+
+.post-meta time,
+.post-list__date {
+  color: color-mix(in srgb, var(--color-text-sub) 85%, var(--color-bg-main));
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 600px) {
+  .post-list__row {
+    display: block;
+    padding-block: 0.75rem;
+  }
+
+  .post-list__date {
+    display: block;
+    font-size: var(--text-s);
+    margin-bottom: 0.2rem;
+  }
 }
 
 /* Site title */
 
+@font-face {
+  font-family: 'Contour Generator';
+  src: url('../fonts/contour-generator.woff2') format('woff2');
+  font-display: swap;
+}
+
 .site-title {
-  font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1;
+  font-family: 'Contour Generator', 'Big Shoulders Display', sans-serif;
+  font-size: clamp(0.7rem, 3.2vw, 1.4rem);
+  font-weight: normal;
+  line-height: 1.5;
   text-transform: uppercase;
   color: var(--color-bg-main);
   -webkit-text-stroke: 2px var(--color-title-outline);
@@ -118,4 +148,34 @@ li {
 a:hover .site-title,
 a:focus-visible .site-title {
   color: var(--color-title-outline);
+}
+
+.site-title__short {
+  display: none;
+}
+
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+  .site-title {
+    font-size: 3.6vw;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .site-title {
+    font-size: clamp(1.4rem, calc((100vw - 600px) / 19), 2.4rem);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .site-title {
+    font-size: 2.2rem;
+  }
+
+  .site-title__full {
+    display: none;
+  }
+
+  .site-title__short {
+    display: inline;
+  }
 }

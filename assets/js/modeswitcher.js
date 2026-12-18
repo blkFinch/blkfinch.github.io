@@ -14,11 +14,13 @@ const iconMoon = "{{ site.baseurl }}/assets/img/moon.svg";
 
 
 function changeIconImgSrc(src) {
-	document.getElementById("theme-toggle-img").src = src;
-	document.getElementById("theme-toggle-img--mobile").src = src;
+	let img = document.getElementById("theme-toggle-img");
+	if (img) img.src = src;
 }
 
-changeIconImgSrc(iconSun);
+document.addEventListener("DOMContentLoaded", function () {
+	changeIconImgSrc(sessionStorage.getItem('theme') === "dark" ? iconMoon : iconSun);
+});
 
 
 function modeSwitcher() {

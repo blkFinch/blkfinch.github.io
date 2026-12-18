@@ -10,6 +10,7 @@ tags: [games, devlog, old]
 ![BeatMaster artwork by Miko-Koro](/assets/anguish-club/beatmaster-making-a-rhythm-game/beatmaster.jpg)
 
 *art by [Miko-Koro](https://twitter.com/miko__koro?lang=en)*
+{: .image-caption}
 
 BeatMaster is a music RPG designed and programmed by myself with art and other assets from [Miko-Koro](https://twitter.com/miko__koro?lang=en) and music by [MidiGogblin](https://soundcloud.com/midi-goblins/music-to-read-to-your-family-to). In it players will take on the role of a young DJ as she fights the demons that have begun to pour out of an astral tear in the local club. Players will explore dungeons based on different genres of music, fight monsters with rhythm-based combat, and explore the city to find allies and equipment.
 
@@ -42,6 +43,7 @@ Koreographer allows me to quickly add events with payloads to any audio clip. Fo
 ![Bar events on the master audio track in Koreographer](/assets/anguish-club/beatmaster-making-a-rhythm-game/koreographer.png)
 
 *Koreographer plugin for Unity*
+{: .image-caption}
 
 I have added an event on every bar of the master track with the bar count of the audio. I can then register any script to listen to this event easily:
 
@@ -88,10 +90,12 @@ We are using Martin Hodler's [Aseprite Importer for Unity](https://github.com/ma
 ![Tagged walk cycles in Aseprite](/assets/anguish-club/beatmaster-making-a-rhythm-game/walk-cycle.png)
 
 *The walk animations are labeled and tagged*
+{: .image-caption}
 
 ![Animation clips imported into Unity](/assets/anguish-club/beatmaster-making-a-rhythm-game/animations.png)
 
 *When saved in the project, the aseprite file is split into animations*
+{: .image-caption}
 
 I then set each animation to a state in the Hero Animator
 

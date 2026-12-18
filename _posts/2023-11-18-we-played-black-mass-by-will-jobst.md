@@ -10,6 +10,7 @@ I'm really excited to talk about Black Mass, a game by Will Jobst. I think this 
 ![Black Mass by Will Jobst](/assets/anguish-club/we-played-black-mass-by-will-jobst/black-mass.png)
 
 *[https://willjobst.itch.io/black-mass](https://willjobst.itch.io/black-mass)*
+{: .image-caption}
 
 I actually bought a print version of this game from the indie section of my local comic book store. I love the hand-made zine vibes of the book- it looks like it was printed and pieced together at a kinkos print center (something I have done many times). It's a TTRPG that is played not with dice but with a deck of Tarot cards. You have to provide the cards yourself but the book also provides instructions on how to use standard playing cards if you do not have a tarot deck handy.
 
@@ -24,6 +25,7 @@ Black Mass takes place during the Salem witch trials in and around Salem, MA. Th
 ![Second page of personas in Black Mass](/assets/anguish-club/we-played-black-mass-by-will-jobst/personas-2.jpg)
 
 *The players control aspects of each girl's personality...*
+{: .image-caption}
 
 Rather than making a character, players will choose a *Persona* to control. Each girl has many personas and each player will control one for each girl. To take actions in the game a player will use the persona to inhabit one of the girls and influence her actions and decisions.
 
@@ -40,6 +42,7 @@ The first part of the game involves everyone taking turns drawing tarot cards an
 ![The tarot spread from our game of Black Mass](/assets/anguish-club/we-played-black-mass-by-will-jobst/spread.jpg)
 
 *Our spread at the end of the game*
+{: .image-caption}
 
 In our spread one side represents Catherine, and the other, Lydia. The questions include several major events that involve both girls- these cards are placed in the middle.
 
