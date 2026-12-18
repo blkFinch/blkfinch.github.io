@@ -28,9 +28,20 @@
 *
 {%- endcomment -%}
 
-{%- if site.copyright.msg != nil and site.copyright.msg != empty and site.copyright.msg != null -%}
-<div id="copyright">
-    <p id="copyright-notice"> {{site.copyright.year}} • {{site.copyright.msg}} 
-        </a> </p>
-</div> 
-{%- endif -%}
+<footer class="section publication-footer">
+    <div class="columns is-centered">
+        <div class="column is-5-widescreen is-6-desktop is-8-tablet is-12-mobile">
+            <nav aria-label="Subscribe and contact">
+                <a href="https://blackfinch.substack.com/">Newsletter</a>
+                <a href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">RSS</a>
+                <a href="mailto:blkfinch@gmail.com">Email</a>
+            </nav>
+            <nav aria-label="Finch elsewhere">
+                <a href="https://www.youtube.com/c/blackfinch">YouTube</a>
+                <a href="https://github.com/blkfinch">GitHub</a>
+                <a href="https://finch.pictures/">Photography</a>
+                <a href="https://are.na/blackk-finch">Are.na</a>
+            </nav>
+        </div>
+    </div>
+</footer>

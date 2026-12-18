@@ -1292,14 +1292,31 @@ label.srs-toggle {
     display: none;
 }
 
-#copyright {
-    margin: 4rem 0 1rem 0;
+.publication-footer {
+    color: var(--color-text-main);
+    font-size: var(--text-s);
 }
 
-#copyright-notice {
-    font-size: 0.7rem;
-    font-weight: var(--text-weight-normal);
-    text-align: center;
+.publication-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+}
+
+.publication-footer nav:first-of-type {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+    font-weight: 600;
+}
+
+.publication-footer nav a {
+    background-image: none;
+    padding: 0.45rem 0;
+}
+
+.publication-footer a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 #disqus_thread {
