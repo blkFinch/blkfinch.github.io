@@ -1,0 +1,15 @@
+<ul class="post-list">
+{%- for post in include.posts limit: include.limit -%}
+    {%- assign post_label = post.title | strip_html | strip -%}
+    {%- if post_label == "" -%}
+        {%- assign post_label = post.content | strip_html | strip | truncatewords: 8 -%}
+    {%- endif -%}
+    {%- if post_label == "" -%}
+        {%- assign post_label = post.date | date: "%Y-%m-%d" -%}
+    {%- endif -%}
+    <li class="post-list__row">
+        <time class="post-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <a class="post-list__title" href="{{ post.url | relative_url }}">{{ post_label | escape }}</a>
+    </li>
+{%- endfor -%}
+</ul>

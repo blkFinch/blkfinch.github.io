@@ -1,0 +1,2 @@
+utilities/dev.sh text eol=lf
+utilities/post.sh text eol=lf

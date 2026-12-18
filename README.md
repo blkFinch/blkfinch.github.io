@@ -49,3 +49,26 @@ index reads note contents even when a note is hidden from the feed.
 For a one-time build, stop the preview and run `bash utilities/dev.sh build`
 in Ubuntu. Jekyll generates `_site/` locally. Edit the source files and leave
 the generated directory out of commits. These commands never push or deploy.
+
+## Writing posts
+
+Create `_posts/YYYY-MM-DD-slug.md` with a title, optional tags and a Markdown body.
+`rake "post[Chess RPG]"` (or `bash utilities/post.sh Chess RPG`) creates
+`_posts/<today>-chess-rpg.md` with the front matter filled in and prints its path.
+It refuses to reuse an existing slug.
+
+```markdown
+---
+title: Chess RPG
+tags: [project, chess]
+---
+
+What happens if you give chess pieces hit points?
+```
+
+The post appears at `/post/slug`, in [Posts](http://localhost:4000/posts) and in the
+[archive](http://localhost:4000/archive). Use lowercase hyphenated tags such as
+`game-design`. Posts shows the five most recent entries, then a section for
+every tag in alphabetical order. Each section lists all matching posts, newest
+first. New tags appear automatically. Add `listed: false`
+to keep a post public but out of the lists. Keep slugs unique, because the URL omits the date.

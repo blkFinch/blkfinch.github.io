@@ -114,6 +114,7 @@ exclude:
   - _notes/Private/*
   - _notes/'Magic Record'
   - _notes/templates/*
+  - Rakefile
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/

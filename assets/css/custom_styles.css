@@ -47,3 +47,57 @@ max-width: 800px
 li {
   color: lightgrey;
 }
+/* Post lists */
+
+.post-index h2 {
+  font-size: var(--text-l);
+  padding: var(--padding-broad) 0 var(--padding-thin);
+}
+
+.post-list,
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list__row {
+  color: var(--color-text-main);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.post-list__date {
+  color: var(--color-text-sub);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-list__title {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.post-index__more {
+  font-size: var(--text-s);
+  padding-top: var(--padding-thin);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.tag-list li {
+  color: var(--color-text-main);
+}
+
+.post-tags {
+  font-size: var(--text-s);
+  margin-bottom: var(--padding-normal);
+}
